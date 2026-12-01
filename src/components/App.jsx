@@ -19,6 +19,10 @@ function App() {
         {ogloszenia.map((ogloszenie) => (
           <div className="col-12 col-md-6 col-lg-4" key={ogloszenie.id}>
             <KartaOgloszenia dane={ogloszenie} />
+              Status:{' '}
+                  <span className={`badge ${ogloszenie.sprzedane ? 'bg-danger' : 'bg-success'}`}>
+                    {ogloszenie.sprzedane ? 'Sprzedane' : 'Dostępne'}
+                  </span>
           </div>
         ))}
       </div>
