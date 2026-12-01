@@ -8,9 +8,15 @@ function App() {
   const [count, setCount] = useState(0)
 
   return (
-    <div className="container  py-4 text-center">
-      <h1>Gielda Podrencznikow</h1>
+    <>
+    <div className="naglowek">
+      <h1 className="container py-4 text-center">Gielda Podrencznikow</h1>
     </div>
+
+    <div className="Opis">
+      <p className="container py-4 text-center">Krotki Opis</p>
+    </div>
+    </>
   )
 }
 
