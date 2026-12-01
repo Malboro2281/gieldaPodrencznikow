@@ -15,7 +15,13 @@ function App() {
       <p className="container py-4 text-center">Krotki Opis</p>
     </div>
     <div className="container pb-4">
-      <KartaOgloszenia dane={ogloszenia[0]} />
+      <div className="row g-4">
+        {ogloszenia.map((ogloszenie) => (
+          <div className="col-12 col-md-6 col-lg-4" key={ogloszenie.id}>
+            <KartaOgloszenia dane={ogloszenie} />
+          </div>
+        ))}
+      </div>
     </div>
     </>
   )
