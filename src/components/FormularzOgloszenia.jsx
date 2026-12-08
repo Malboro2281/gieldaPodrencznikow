@@ -18,9 +18,8 @@ function FormularzOgloszenia() {
     })
   }
 
-  function wyslij(e) {
+function wyslij(e) {
   e.preventDefault()
-  onDodaj({ ...dane, klasa: Number(dane.klasa), cena: Number(dane.cena) })
 }
 
   return (
