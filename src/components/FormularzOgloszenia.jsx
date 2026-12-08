@@ -1,14 +1,19 @@
 import { useState } from 'react'
 
+const PUSTA_FORMA = {
+  tytul: '',
+  przedmiot: 'Matematyka',
+  stan: 'Nowy',
+  klasa: '',
+  cena: '',
+  sprzedane: false,
+}
+
+
+
 function FormularzOgloszenia({ onDodaj }) {
-  const [dane, setDane] = useState({
-    tytul: '',
-    przedmiot: 'Matematyka',
-    stan: 'Nowy',
-    klasa: '',
-    cena: '',
-    sprzedane: false,
-  })
+  const [dane, setDane] = useState(PUSTA_FORMA)
+  const [blad, setBlad] = useState('')
 
   function zmien(zmien) {
     const { name, value, type, checked } = zmien.target
@@ -18,14 +23,39 @@ function FormularzOgloszenia({ onDodaj }) {
     })
   }
 
+const handleChange = (e) => {
+    const { tytul, value } = e.target;
+    setDane({ ...dane, [tytul]: value });
+  };
+
 function wyslij(e) {
   e.preventDefault()
-  onDodaj(dane)
+
+  const klasa = Number(dane.klasa)
+  const cena = Number(dane.cena)
+  const tytul = dane.tytul.trim()
+
+   if (!tytul || !klasa || !cena) {
+    setBlad('Wszystkie pola muszą być wypełnione')
+    return
+  }
+  if (klasa < 1 || klasa > 8) {
+    setBlad('Klasa musi być liczbą od 1 do 8')
+    return
+  }
+  if (cena <= 0 || isNaN(cena) || cena > 1000) {
+    setBlad('Cena musi być liczbą dodatnią i nie większą niż 1000')
+    return
+  }
+   setBlad('')
+  onDodaj({ ...dane })
   console.log(dane)
+  setDane(PUSTA_FORMA)
 }
 
   return (
-    <form onSubmit={(e) => wyslij(e)} className="col-12 col-md-6 col-lg-4">
+    <div className="col-12 col-md-6 col-lg-4">
+    <form onSubmit={wyslij}>
       <label htmlFor="tytul">Tytuł</label>
       <input
         type="text"
@@ -99,7 +129,8 @@ function wyslij(e) {
             Dodaj 
         </button>
     </form>
-    
+        {blad && <div className="alert alert-danger mt-3">{blad}</div>}
+  </div>
     
   )
 }

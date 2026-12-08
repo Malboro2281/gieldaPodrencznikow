@@ -18,22 +18,22 @@ function dodajOgloszenie(nowe) {
   ])
 }
 
+function usunOgloszenie(id) {
+  setOgloszenia((poprzednie) => poprzednie.filter((o) => o.id !== id))
+}
+
   return (
     <>
     <Naglowek />
     <div className="Opis">
-      <p className="container py-4 text-center">Krotki Opis</p>
-    </div>
+      <p className="container py-4 text-center">Krotki Opis</p> </div>
     <div className="container pb-4">
       <div className="row g-4">
         <FormularzOgloszenia onDodaj={dodajOgloszenie} />
         {tablica.map((ogloszenie) => (
           <div className="col-12 col-md-6 col-lg-4" key={ogloszenie.id}>
-            <KartaOgloszenia dane={ogloszenie} />
-              Status:{' '}
-                  <span className={`badge ${ogloszenie.sprzedane ? 'bg-danger' : 'bg-success'}`}>
-                    {ogloszenie.sprzedane ? 'Sprzedane' : 'Dostępne'}
-                  </span>
+            <KartaOgloszenia dane={ogloszenie} onUsun={usunOgloszenie}/>
+
           </div>
         ))}
       </div>

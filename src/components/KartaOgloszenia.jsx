@@ -1,4 +1,4 @@
-function KartaOgloszenia({ dane }) {
+function KartaOgloszenia({ dane, onUsun }) {
 
 
     return (
@@ -11,8 +11,18 @@ function KartaOgloszenia({ dane }) {
                 <p className="card-text">Stan: {dane.stan}</p>
                 <p className="card-text">Cena: {dane.cena} PLN</p>
                 <p className="card-text">
-                    Status: {dane.sprzedane ? 'Sprzedane' : 'Dostępne'}
+                    Status:{' '}
+                    <span className={`badge ${dane.sprzedane ? 'bg-danger' : 'bg-success'}`}>
+                    {dane.sprzedane ? 'Sprzedane' : 'Dostępne'}
+                    </span>
                 </p>
+                 <button
+          type="button"
+          className="btn btn-danger"
+          onClick={() => onUsun(dane.id)}
+        >
+          Usuń
+        </button>
             </div>
         </article>
     )
