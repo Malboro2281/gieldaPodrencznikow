@@ -18,8 +18,13 @@ function FormularzOgloszenia() {
     })
   }
 
+  function wyslij(e) {
+  e.preventDefault()
+  onDodaj({ ...dane, klasa: Number(dane.klasa), cena: Number(dane.cena) })
+}
+
   return (
-    <form>
+    <form onSubmit={wyslij} className="col-12 col-md-6 col-lg-4">
       <label htmlFor="tytul">Tytuł</label>
       <input
         type="text"
@@ -88,7 +93,13 @@ function FormularzOgloszenia() {
         onChange={zmien}
       />
       <label htmlFor="sprzedane">Sprzedane</label>
+
+        <button type="submit" className="btn btn-primary d-block mt-3">
+            Dodaj 
+        </button>
     </form>
+    
+    
   )
 }
 
