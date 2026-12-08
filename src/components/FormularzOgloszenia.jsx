@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function FormularzOgloszenia() {
+function FormularzOgloszenia({ onDodaj }) {
   const [dane, setDane] = useState({
     tytul: '',
     przedmiot: 'Matematyka',
@@ -20,10 +20,12 @@ function FormularzOgloszenia() {
 
 function wyslij(e) {
   e.preventDefault()
+  onDodaj(dane)
+  console.log(dane)
 }
 
   return (
-    <form onSubmit={wyslij} className="col-12 col-md-6 col-lg-4">
+    <form onSubmit={(e) => wyslij(e)} className="col-12 col-md-6 col-lg-4">
       <label htmlFor="tytul">Tytuł</label>
       <input
         type="text"
