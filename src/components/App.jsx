@@ -3,10 +3,12 @@ import './App.css'
 import Naglowek from './Naglowek.jsx'
 import ogloszenia from '../dane.js'
 import KartaOgloszenia from './KartaOgloszenia.jsx'
+import FormularzOgloszenia from './FormularzOgloszenia.jsx'
+
 
 function App() {
   
-  const [count, setCount] = useState(0)
+  const [tablica , setOgloszenia] = useState(ogloszenia)
 
   return (
     <>
@@ -16,7 +18,8 @@ function App() {
     </div>
     <div className="container pb-4">
       <div className="row g-4">
-        {ogloszenia.map((ogloszenie) => (
+        
+        {tablica.map((ogloszenie) => (
           <div className="col-12 col-md-6 col-lg-4" key={ogloszenie.id}>
             <KartaOgloszenia dane={ogloszenie} />
               Status:{' '}

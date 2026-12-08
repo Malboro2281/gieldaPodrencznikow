@@ -1,4 +1,6 @@
 function KartaOgloszenia({ dane }) {
+
+
     return (
         <article className="card">
             <div className="card-body">
